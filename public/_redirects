@@ -134,3 +134,31 @@
 /demo/beauty/contact /demo/elan/contact.html 301
 /demo/beauty/contact/ /demo/elan/contact.html 301
 /demo/beauty/contact.html /demo/elan/contact.html 301
+
+# LINO replaces the legacy cleaning demonstration.
+/demo/cleaning /demo/lino/ 301
+/demo/cleaning/ /demo/lino/ 301
+/demo/cleaning/services /demo/lino/services.html 301
+/demo/cleaning/services/ /demo/lino/services.html 301
+/demo/cleaning/services.html /demo/lino/services.html 301
+/demo/cleaning/prices /demo/lino/pricing.html 301
+/demo/cleaning/prices/ /demo/lino/pricing.html 301
+/demo/cleaning/prices.html /demo/lino/pricing.html 301
+/demo/cleaning/pricing /demo/lino/pricing.html 301
+/demo/cleaning/pricing/ /demo/lino/pricing.html 301
+/demo/cleaning/pricing.html /demo/lino/pricing.html 301
+/demo/cleaning/booking /demo/lino/booking.html 301
+/demo/cleaning/booking/ /demo/lino/booking.html 301
+/demo/cleaning/booking.html /demo/lino/booking.html 301
+/demo/cleaning/about /demo/lino/about.html 301
+/demo/cleaning/about/ /demo/lino/about.html 301
+/demo/cleaning/about.html /demo/lino/about.html 301
+/demo/cleaning/contacts /demo/lino/about.html 301
+/demo/cleaning/contacts/ /demo/lino/about.html 301
+/demo/cleaning/contacts.html /demo/lino/about.html 301
+/demo/cleaning/reviews /demo/lino/faq.html 301
+/demo/cleaning/reviews/ /demo/lino/faq.html 301
+/demo/cleaning/reviews.html /demo/lino/faq.html 301
+/demo/cleaning/gallery /demo/lino/gallery.html 301
+/demo/cleaning/gallery/ /demo/lino/gallery.html 301
+/demo/cleaning/gallery.html /demo/lino/gallery.html 301

@@ -12,7 +12,7 @@ export function pageModel({route,lang,endpoint='',sitekey='',forcePreview=false,
  const meta=metadata(ui,route,lang), index=live&&!forcePreview&&isIndexable(route,lang), path=routePath(route,lang), canonical=origin+path;
  const paired=entries.some(e=>e.route===route&&e.lang!==lang&&isIndexable(e.route,e.lang));
  const alternates=index&&paired?['uk','en','x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${origin+routePath(route,l==='x-default'?'uk':l)}">`).join(''):'';
- const socialImage=origin+`/editorial/share/${route==='works/detailing'?'apex-v2':route==='works/coffee'?'moka-v1':route==='works/beauty'?'elan-v1':'v3'}/${lang}-${route.replaceAll('/','-')}.jpg`;
+ const socialImage=origin+`/editorial/share/${route==='works/detailing'?'apex-v2':route==='works/coffee'?'moka-v1':route==='works/beauty'?'elan-v1':route==='works/cleaning'?'lino-v1':'v3'}/${lang}-${route.replaceAll('/','-')}.jpg`;
  const shareAlt=escape(meta.title);
  const shareTitle=escape(route==='home'?(lang==='uk'?'Noryvio — сайти, які хочеться відкрити':'Noryvio — websites you want to explore'):meta.title);
  const shareDescription=escape(route==='home'?(lang==='uk'?'Від лендінгу до інтернет-магазину. Відкрийте живі демо та розрахуйте вартість свого сайту.':'From landing pages to online stores. Explore live demos and estimate your website cost.'):meta.description);

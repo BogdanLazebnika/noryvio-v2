@@ -7,6 +7,8 @@ const wavePages = new Set(['index','about','air','cart','catalog','checkout','co
 
 const apexPages = new Set(['index','services','polishing','ceramic','interior','complete','works','studio','booking','wash','ppf']);
 
+const linoPages = new Set(['index','services','regular','deep','move','office','pricing','calculator','booking','about','gallery','faq']);
+const cleaningLegacy = new Map([['',''],['services','services.html'],['prices','pricing.html'],['pricing','pricing.html'],['booking','booking.html'],['about','about.html'],['contacts','about.html'],['reviews','faq.html'],['gallery','gallery.html']]);
 const elanPages = new Set(['index','services','hair','nails','brows','care','pricing','team','studio','gallery','booking','contact']);
 const beautyLegacy = new Map([['',''],['services','services.html'],['price','pricing.html'],['pricing','pricing.html'],['masters','team.html'],['team','team.html'],['about','studio.html'],['gallery','gallery.html'],['booking','booking.html'],['contacts','contact.html'],['contact','contact.html']]);
 const mokaPages = new Set(['index','menu','studio','events','gallery','booking','order','contact']);
@@ -22,11 +24,13 @@ export function localFormaMiddleware(publicDir) {
     if(coffee && coffeeLegacy.has(coffee[1] || '')) { res.writeHead(302,{Location:'/demo/moka/'+coffeeLegacy.get(coffee[1]||'')+(query===undefined?'':'?'+query),'Cache-Control':'no-store'}); return res.end(); }
     const beauty = /^\/demo\/beauty(?:\/([a-z-]+)(?:\.html|\/)?)?\/?$/.exec(pathname);
     if(beauty && beautyLegacy.has(beauty[1] || '')) { res.writeHead(302,{Location:'/demo/elan/'+beautyLegacy.get(beauty[1]||'')+(query===undefined?'':'?'+query),'Cache-Control':'no-store'}); return res.end(); }
-    const demo = ['forma','wave','apex','moka','elan'].find(d => pathname === '/demo/' + d || pathname.startsWith('/demo/' + d + '/'));
+    const cleaning = /^\/demo\/cleaning(?:\/([a-z-]+)(?:\.html|\/)?)?\/?$/.exec(pathname);
+    if(cleaning && cleaningLegacy.has(cleaning[1] || '')) { res.writeHead(302,{Location:'/demo/lino/'+cleaningLegacy.get(cleaning[1]||'')+(query===undefined?'':'?'+query),'Cache-Control':'no-store'}); return res.end(); }
+    const demo = ['forma','wave','apex','moka','elan','lino'].find(d => pathname === '/demo/' + d || pathname.startsWith('/demo/' + d + '/'));
     if (!demo) return next();
     const prefix = '/demo/' + demo;
     const root = resolve(publicDir, 'demo', demo);
-    const allowed = demo === 'elan' ? elanPages : demo === 'moka' ? mokaPages : demo === 'apex' ? apexPages : demo === 'wave' ? wavePages : pages;
+    const allowed = demo === 'lino' ? linoPages : demo === 'elan' ? elanPages : demo === 'moka' ? mokaPages : demo === 'apex' ? apexPages : demo === 'wave' ? wavePages : pages;
     const search = query === undefined ? '' : '?' + query;
     const relative = pathname.slice(prefix.length);
     if (relative === '' || relative === '/en') {
