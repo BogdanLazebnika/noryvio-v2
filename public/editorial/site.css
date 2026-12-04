@@ -109,3 +109,11 @@ body{isolation:isolate}#season-canvas{inset:0;z-index:-1;pointer-events:none;pos
 
 /* Public contact channels — Editorial design tokens */
 .editorial-social{margin-top:24px;min-width:0}.editorial-social-title{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--muted);margin:0 0 10px}.editorial-email{font-size:.94rem;color:var(--text);display:inline-block;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px}.editorial-social-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.editorial-social-nav a{display:inline-flex!important;align-items:center;gap:7px;border:1px solid var(--line);padding:9px 10px;border-radius:4px;color:var(--text);font-size:.8rem;text-decoration:none;transition:background .2s,color .2s,border-color .2s}.editorial-social-nav a:hover,.editorial-social-nav a:focus-visible{border-color:var(--accent);color:var(--accent)}.editorial-social-nav svg{width:18px;height:18px;flex:none}.contact-aside .editorial-social{border-top:1px solid var(--line);padding-top:24px}.foot .editorial-social-nav a{margin:0}.editorial-social-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Vector UI icons: consistent rendering across iOS, Android and desktop. */
+.nory-glyph{display:inline-block;width:1em;height:1em;vertical-align:-.12em;flex-shrink:0;pointer-events:none;color:inherit}
+.btn>.nory-glyph,.gallery-arrows .nory-glyph,.demo-action .nory-glyph,.demo-nav-action .nory-glyph{width:18px;height:18px;vertical-align:middle}
+.gallery-arrows button{display:grid;place-items:center}
+.editorial-social-nav .nory-glyph{width:14px;height:14px;margin-left:2px}
+.showcase-main .showcase-caption strong span .nory-glyph{width:1em;height:1em;vertical-align:middle}
+.overlay nav a .nory-glyph{vertical-align:middle}
