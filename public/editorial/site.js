@@ -14,11 +14,32 @@ function menuSet(open,focus=false){if(!menu||!menuBtn)return;menu.classList.togg
 menuBtn?.addEventListener('click',()=>menuSet(menuBtn.getAttribute('aria-expanded')!=='true',true));
 menu?.addEventListener('click',e=>{if(e.target.closest('a'))menuSet(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuBtn?.getAttribute('aria-expanded')==='true')menuSet(false,true)});
 matchMedia('(min-width: 1101px)').addEventListener('change',e=>{if(e.matches)menuSet(false)});window.addEventListener('pageshow',()=>menuSet(false));
-// Native scroll; all content stays visible. One frame per scroll event, only transforms/opacity-free decoration.
+// Continuous, reversible motion: no visibility toggles at viewport boundaries.
 let scheduled=false;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const workCards=$$('.work-card'), artBlocks=$$('.showcase-image,.lab-teaser,.service-row .service-icon,.feature .index,.story-visual img,.about-work-media img'), progress=$('.reading-progress');
-function updateScroll(){scheduled=false;const h=innerHeight, available=root.scrollHeight-h;if(progress)progress.style.transform=`scaleX(${available>0?clamp(scrollY/available,0,1):0})`;if(motion.matches){for(const c of workCards)c.style.removeProperty('--cardScale');for(const el of artBlocks)el.style.removeProperty('--scroll-shift');return}for(const c of workCards){const rect=c.getBoundingClientRect();if(rect.bottom<0||rect.top>h+100)continue;const value=clamp((h-rect.top)/(h*.85),0,1);c.style.setProperty('--cardScale',(0.94+0.06*value).toFixed(4))}for(const el of artBlocks){const r=el.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const shift=clamp((h*.5-r.top-r.height*.5)/h,-.5,.5)*14;el.style.setProperty('--scroll-shift',`${shift.toFixed(2)}px`)}}
-function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(updateScroll)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});motion.addEventListener('change',schedule);schedule();
+const workCards=$$('#home-gallery .work-card'), progress=$('.reading-progress');
+const stackMedia=matchMedia('(min-width: 801px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
+const entrances=$$('.section-heading > div,.section-heading > p,.delivery-top,.about-principle > svg,.about-timeline .about-stage');
+function updateScroll(){
+ scheduled=false;const h=innerHeight,available=root.scrollHeight-h;
+ if(progress)progress.style.transform=`scaleX(${available>0?clamp(scrollY/available,0,1):0})`;
+ for(const c of workCards){
+  if(!stackMedia.matches){c.style.removeProperty('--cardScale');continue}
+  const top=parseFloat(getComputedStyle(c).top)||0;
+  const p=clamp((h-c.getBoundingClientRect().top)/Math.max(1,h-top),0,1);
+  const eased=p*p*(3-2*p);
+  c.style.setProperty('--cardScale',(0.95+0.05*eased).toFixed(4));
+ }
+ for(const el of entrances){
+  if(motion.matches){el.style.removeProperty('--enter-y');continue}
+  // The element's own transform is removed from measurement to avoid feedback jitter.
+  const previous=parseFloat(el.style.getPropertyValue('--enter-y'))||0;
+  const top=el.getBoundingClientRect().top-previous;
+  const p=clamp((h-top)/Math.min(220,h*.35),0,1);
+  el.style.setProperty('--enter-y',`${(14*(1-p*p*(3-2*p))).toFixed(2)}px`);
+ }
+}
+function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(updateScroll)}}
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});motion.addEventListener('change',schedule);stackMedia.addEventListener('change',schedule);schedule();
 // Cursor position follows the native pointer immediately. Only its appearance transitions.
 const cursor=$('#cursor-accent'),cursorToggle=$('#cursor-toggle');let cursorOn=read('nory-cursor','1')==='1';
 const desktopPointer=matchMedia('(min-width: 801px) and (hover: hover) and (pointer: fine)');
@@ -39,12 +60,12 @@ for(const card of $$('[data-tilt]')){
  card.addEventListener('pointermove',e=>{if(!desktopPointer.matches||motion.matches||e.pointerType!=='mouse')return;const r=card.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width*2-1,-1,1),y=clamp((e.clientY-r.top)/r.height*2-1,-1,1);target=[-y*9,x*12,-5+x*2,x*6,y*6];start()},{passive:true});
  card.addEventListener('pointerleave',reset);card.addEventListener('blur',reset);desktopPointer.addEventListener('change',reset);motion.addEventListener('change',reset);
 }
-// Full-width project gallery on every screen.
+// Native swipe gallery on compact screens; vertical sticky stack on desktop.
 const gallery=$('#home-gallery');if(gallery){const cards=$$('.work-card',gallery),dots=$$('[data-gallery-index]'),counter=$('.gallery-count'),arrows=$$('[data-gallery-step]');let index=0,queued=false;
  function render(){if(counter)counter.textContent=`${String(index+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}`;dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===index)));arrows.forEach(b=>b.disabled=Number(b.dataset.galleryStep)<0?index===0:index===cards.length-1)}
- function go(i){index=clamp(i,0,cards.length-1);gallery.scrollTo({left:cards[index].offsetLeft-cards[0].offsetLeft,behavior:motion.matches?'instant':'smooth'});render()}
- function update(){queued=false;const left=gallery.scrollLeft;index=cards.reduce((best,c,i)=>Math.abs(c.offsetLeft-cards[0].offsetLeft-left)<Math.abs(cards[best].offsetLeft-cards[0].offsetLeft-left)?i:best,0);render()}
- gallery.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});for(const d of dots)d.addEventListener('click',()=>go(Number(d.dataset.galleryIndex)));for(const b of arrows)b.addEventListener('click',()=>go(index+Number(b.dataset.galleryStep)));gallery.addEventListener('keydown',e=>{if(e.target!==gallery)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1))}});gallery.tabIndex=0;gallery.setAttribute('aria-label',t('Галерея проєктів','Project gallery'));render();
+ function go(i){if(stackMedia.matches)return;index=clamp(i,0,cards.length-1);gallery.scrollTo({left:cards[index].offsetLeft-cards[0].offsetLeft,behavior:motion.matches?'instant':'smooth'});render()}
+ function update(){queued=false;if(stackMedia.matches)return;const left=gallery.scrollLeft;index=cards.reduce((best,c,i)=>Math.abs(c.offsetLeft-cards[0].offsetLeft-left)<Math.abs(cards[best].offsetLeft-cards[0].offsetLeft-left)?i:best,0);render()}
+ gallery.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});for(const d of dots)d.addEventListener('click',()=>go(Number(d.dataset.galleryIndex)));for(const b of arrows)b.addEventListener('click',()=>go(index+Number(b.dataset.galleryStep)));gallery.addEventListener('keydown',e=>{if(e.target!==gallery||stackMedia.matches)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1))}});function syncMode(){gallery.tabIndex=stackMedia.matches?-1:0;if(stackMedia.matches)gallery.scrollLeft=0;else update()}stackMedia.addEventListener('change',syncMode);gallery.setAttribute('aria-label',t('Галерея проєктів','Project gallery'));render();syncMode();
 }
 // Seasonal decoration: enabled by default on desktop, mobile opt-in, respects reduced motion.
 const canvas=$('#season-canvas'),seasonToggle=$('#season-toggle'),ctx=canvas?.getContext('2d');const seasonButtons=$$('[data-season-button]');let seasonOn=read('nory-season',desktopPointer.matches?'1':'0')==='1',flakes=[],seasonFrame=0,last=0,w=0,h=0;const snowPointer={x:-1000,y:-1000};document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){snowPointer.x=e.clientX;snowPointer.y=e.clientY}},{passive:true});document.addEventListener('pointerleave',()=>{snowPointer.x=-1000;snowPointer.y=-1000});
@@ -61,8 +82,8 @@ const params=new URLSearchParams(location.search);const money=value=>new Intl.Nu
 const selectWidgets=new Map();
 const pricingData=$('#pricing-data');
 if(pricingData){const plans=JSON.parse(pricingData.textContent),planInput=$('#plan'),monthsInput=$('#months'),supportInput=$('#support'),result=$('#result');let selected=asInt(params.get('plan'),0,plans.length-1,0),months=12,support=false,mode='monthly';
- function updatePrice(){const p=plans[selected],dev=Math.min(months,12)*p.monthly,sup=support?Math.max(0,months-12)*p.support:0,total=p.deposit+dev+sup,full=p.deposit+12*p.monthly;planInput.value=String(selected);selectWidgets.get(planInput)?.sync();monthsInput.value=String(months);supportInput.checked=support;$('#monthValue').textContent=String(months);const num=$('.calc-number',result);num.textContent=money(total);$('.payment-bar span',result).style.width=`${(p.deposit+dev)/full*100}%`;const lines=$$('.statline',result);for(const [i,v] of [p.deposit,dev,sup,full-p.deposit-dev].entries())lines[i].lastChild.textContent=money(v);const link=$('a',result);link.href=`${uk?'/':'/en/'}contact/?type=${['landing','business','commerce'][selected]}&months=${months}&support=${support?1:0}`;for(const [i,card] of $$('.price-card').entries()){card.classList.toggle('featured',i===selected);$('[data-calc]',card).classList.toggle('primary',i===selected);$('.price',card).textContent=money(mode==='full'?plans[i].deposit+12*plans[i].monthly:plans[i].monthly);$('.price-note',card).textContent=mode==='full'?t('повна вартість','total price'):t('на місяць × 12','per month × 12')}}
- for(const b of $$('[data-pay]')){b.setAttribute('aria-pressed',String(b.dataset.pay===mode));b.addEventListener('click',()=>{mode=b.dataset.pay;for(const x of $$('[data-pay]')){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))}updatePrice()})}for(const b of $$('[data-calc]'))b.addEventListener('click',()=>{selected=Number(b.dataset.calc);updatePrice();$('.estimate')?.scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'})});planInput.addEventListener('change',()=>{selected=Number(planInput.value);updatePrice()});monthsInput.addEventListener('input',()=>{months=Number(monthsInput.value);updatePrice()});supportInput.addEventListener('change',()=>{support=supportInput.checked;updatePrice()});updatePrice();}
+ function updatePrice(){const p=plans[selected],dev=Math.min(months,12)*p.monthly,sup=support?Math.max(0,months-12)*p.support:0,total=p.deposit+dev+sup,full=p.deposit+12*p.monthly;planInput.value=String(selected);selectWidgets.get(planInput)?.sync();monthsInput.value=String(months);supportInput.checked=support;$('#monthValue').textContent=String(months);const num=$('.calc-number',result);num.textContent=money(total);$('.payment-bar span',result).style.width=`${(p.deposit+dev)/full*100}%`;const lines=$$('.statline',result);for(const [i,v] of [p.deposit,dev,sup,full-p.deposit-dev].entries())lines[i].lastChild.textContent=money(v);const link=$('a',result);link.href=`${uk?'/':'/en/'}contact/?type=${['landing','business','commerce'][selected]}&months=${months}&support=${support?1:0}`;for(const [i,card] of $$('.price-card').entries()){card.classList.toggle('featured',i===selected);const action=$('[data-calc]',card);action.classList.toggle('primary',i===selected);action.setAttribute('aria-pressed',String(i===selected));$('.price',card).textContent=money(mode==='full'?plans[i].deposit+12*plans[i].monthly:plans[i].monthly);$('.price-note',card).textContent=mode==='full'?t('повна вартість','total price'):t('на місяць × 12','per month × 12')}}
+ for(const b of $$('[data-pay]')){b.setAttribute('aria-pressed',String(b.dataset.pay===mode));b.addEventListener('click',()=>{mode=b.dataset.pay;for(const x of $$('[data-pay]')){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))}updatePrice()})}for(const b of $$('[data-calc]'))b.addEventListener('click',()=>{selected=Number(b.dataset.calc);updatePrice();$('.estimate')?.scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'})});for(const [i,card] of $$('.price-card').entries())card.addEventListener('click',e=>{if(e.target.closest('a,button,input,select,textarea,label'))return;selected=i;updatePrice()});planInput.addEventListener('change',()=>{selected=Number(planInput.value);updatePrice()});monthsInput.addEventListener('input',()=>{months=Number(monthsInput.value);updatePrice()});supportInput.addEventListener('change',()=>{support=supportInput.checked;updatePrice()});updatePrice();}
 // Design lab: three distinct miniature websites. All controls are local, no network requests.
 const lab=$('#lab-site');if(lab){
  const defaults={type:'landing',color:'#a7462c',layout:'split',theme:'light',device:'desktop'},state={...defaults};
