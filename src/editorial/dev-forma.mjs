@@ -5,16 +5,19 @@ import { resolve } from 'node:path';
 const pages = new Set(['index','architecture','brief-guide','contact','daylight','forest','gallery','interior','interiors','journal','light','materials','projects','services','studio','support']);
 const wavePages = new Set(['index','about','air','cart','catalog','checkout','compare','delivery','dock','favorites','glide','link','mono','nova','orbit','pulse','volt']);
 
+const apexPages = new Set(['index','services','polishing','ceramic','interior','complete','works','studio','booking','wash','ppf']);
+
 export function localFormaMiddleware(publicDir) {
   return async (req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
     const [pathname, query] = (req.url || '').split(/\?(.*)/s, 2);
     if (pathname === '/demo/commerce' || pathname === '/demo/commerce/') { res.writeHead(302, { Location: '/demo/wave/' + (query === undefined ? '' : '?' + query), 'Cache-Control': 'no-store' }); return res.end(); }
-    const demo = ['forma','wave'].find(d => pathname === '/demo/' + d || pathname.startsWith('/demo/' + d + '/'));
+    if (pathname === '/demo/detailing' || pathname === '/demo/detailing/') { res.writeHead(302, { Location: '/demo/apex/' + (query === undefined ? '' : '?' + query), 'Cache-Control': 'no-store' }); return res.end(); }
+    const demo = ['forma','wave','apex'].find(d => pathname === '/demo/' + d || pathname.startsWith('/demo/' + d + '/'));
     if (!demo) return next();
     const prefix = '/demo/' + demo;
     const root = resolve(publicDir, 'demo', demo);
-    const allowed = demo === 'wave' ? wavePages : pages;
+    const allowed = demo === 'apex' ? apexPages : demo === 'wave' ? wavePages : pages;
     const search = query === undefined ? '' : '?' + query;
     const relative = pathname.slice(prefix.length);
     if (relative === '' || relative === '/en') {

@@ -7,3 +7,6 @@
 
 /demo/commerce /demo/wave/ 301
 /demo/commerce/ /demo/wave/ 301
+
+/demo/detailing /demo/apex/ 301
+/demo/detailing/ /demo/apex/ 301
