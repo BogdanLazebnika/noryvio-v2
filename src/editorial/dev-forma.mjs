@@ -7,17 +7,22 @@ const wavePages = new Set(['index','about','air','cart','catalog','checkout','co
 
 const apexPages = new Set(['index','services','polishing','ceramic','interior','complete','works','studio','booking','wash','ppf']);
 
+const mokaPages = new Set(['index','menu','studio','events','gallery','booking','order','contact']);
+const coffeeLegacy = new Map([['', ''], ['menu', 'menu.html'], ['about', 'studio.html'], ['events', 'events.html'], ['gallery', 'gallery.html'], ['checkout', 'order.html'], ['contacts', 'contact.html']]);
+
 export function localFormaMiddleware(publicDir) {
   return async (req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
     const [pathname, query] = (req.url || '').split(/\?(.*)/s, 2);
     if (pathname === '/demo/commerce' || pathname === '/demo/commerce/') { res.writeHead(302, { Location: '/demo/wave/' + (query === undefined ? '' : '?' + query), 'Cache-Control': 'no-store' }); return res.end(); }
     if (pathname === '/demo/detailing' || pathname === '/demo/detailing/') { res.writeHead(302, { Location: '/demo/apex/' + (query === undefined ? '' : '?' + query), 'Cache-Control': 'no-store' }); return res.end(); }
-    const demo = ['forma','wave','apex'].find(d => pathname === '/demo/' + d || pathname.startsWith('/demo/' + d + '/'));
+    const coffee = /^\/demo\/coffee(?:\/([a-z]+)(?:\.html|\/)?)?\/?$/.exec(pathname);
+    if(coffee && coffeeLegacy.has(coffee[1] || '')) { res.writeHead(302,{Location:'/demo/moka/'+coffeeLegacy.get(coffee[1]||'')+(query===undefined?'':'?'+query),'Cache-Control':'no-store'}); return res.end(); }
+    const demo = ['forma','wave','apex','moka'].find(d => pathname === '/demo/' + d || pathname.startsWith('/demo/' + d + '/'));
     if (!demo) return next();
     const prefix = '/demo/' + demo;
     const root = resolve(publicDir, 'demo', demo);
-    const allowed = demo === 'apex' ? apexPages : demo === 'wave' ? wavePages : pages;
+    const allowed = demo === 'moka' ? mokaPages : demo === 'apex' ? apexPages : demo === 'wave' ? wavePages : pages;
     const search = query === undefined ? '' : '?' + query;
     const relative = pathname.slice(prefix.length);
     if (relative === '' || relative === '/en') {

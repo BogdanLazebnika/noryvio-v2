@@ -78,3 +78,25 @@
 /images/templates/forma-en-share.jpg /editorial/share/v3/en-works-forma.jpg 301
 /images/templates/forma-share.jpg /editorial/share/v3/uk-works-forma.jpg 301
 /noryvio-icon-original.png /editorial/mark-512.png 301
+
+# MOKA replaces the legacy coffee demonstration.
+/demo/coffee /demo/moka/ 301
+/demo/coffee/ /demo/moka/ 301
+/demo/coffee/menu /demo/moka/menu.html 301
+/demo/coffee/menu/ /demo/moka/menu.html 301
+/demo/coffee/menu.html /demo/moka/menu.html 301
+/demo/coffee/about /demo/moka/studio.html 301
+/demo/coffee/about/ /demo/moka/studio.html 301
+/demo/coffee/about.html /demo/moka/studio.html 301
+/demo/coffee/events /demo/moka/events.html 301
+/demo/coffee/events/ /demo/moka/events.html 301
+/demo/coffee/events.html /demo/moka/events.html 301
+/demo/coffee/gallery /demo/moka/gallery.html 301
+/demo/coffee/gallery/ /demo/moka/gallery.html 301
+/demo/coffee/gallery.html /demo/moka/gallery.html 301
+/demo/coffee/checkout /demo/moka/order.html 301
+/demo/coffee/checkout/ /demo/moka/order.html 301
+/demo/coffee/checkout.html /demo/moka/order.html 301
+/demo/coffee/contacts /demo/moka/contact.html 301
+/demo/coffee/contacts/ /demo/moka/contact.html 301
+/demo/coffee/contacts.html /demo/moka/contact.html 301
