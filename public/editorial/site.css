@@ -239,3 +239,20 @@ body{isolation:isolate}#season-canvas{inset:0;z-index:-1;pointer-events:none;pos
 .projcard:active .media,.home-price-row:active .price-row-arrow{filter:brightness(.9)}
 .price-card:active{border-color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.projcard,.projcard .media,.projcard .copy>div,.projcard .copy>span,.home-price-row>div,.price-row-arrow,.price-card,.price-card .btn,.details summary,.about-answers summary,.select-options button,.editorial-email{transition:none!important;translate:none!important}.price-card .btn svg{translate:none!important}}
+
+/* Accessibility: preserve the dots' appearance; enlarge only their hit areas. */
+.project-art .art-index{color:#24211c;opacity:.65}
+.gallery-dots{gap:0;flex:none}
+.gallery-dots button{box-sizing:border-box;flex:0 0 48px;width:48px;min-width:48px;height:48px;min-height:48px}
+.gallery-arrows button{box-sizing:border-box;min-width:48px;min-height:48px}
+/* On narrow screens, let the controls use two lines rather than overlap. */
+@media(max-width:560px){
+ .gallery-tools{display:grid;grid-template-columns:1fr auto;row-gap:0;column-gap:8px}
+ .gallery-count{grid-column:1;grid-row:1}
+ .gallery-arrows{grid-column:2;grid-row:1}
+ .gallery-dots{grid-column:1/-1;grid-row:2;justify-content:center;max-width:100%}
+}
+@media(max-width:359px){
+ .gallery-dots{gap:12px}
+ .gallery-dots button{flex:0 0 36px;width:36px;min-width:36px}
+}
