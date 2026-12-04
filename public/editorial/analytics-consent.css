@@ -1,0 +1,13 @@
+/* Scoped, fixed-position consent panel; no changes to existing components. */
+#noryvio-consent[hidden]{display:none!important}
+#noryvio-consent{position:fixed;z-index:10000;inset:auto max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) auto;width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:22px;background:var(--panel,#232320);color:var(--text,#f4f0e7);border:1px solid var(--line,#666);border-radius:12px;box-shadow:0 16px 48px #0005;line-height:1.5;font-size:14px;}
+#noryvio-consent h2{font-size:22px;letter-spacing:-.035em;line-height:1.2;margin:0 0 10px;}
+#noryvio-consent p{font-size:14px;margin:0 0 12px;color:var(--text);}
+#noryvio-consent a{text-decoration:underline;text-underline-offset:3px;}
+#noryvio-consent .nc-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px;}
+#noryvio-consent button{min-height:44px;padding:10px 8px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--text);font:inherit;font-weight:600;transition:border-color .18s,background .18s;}
+#noryvio-consent button:hover{border-color:var(--accent);background:var(--panel2);}
+#noryvio-consent-settings{display:block;min-height:44px;padding:6px 0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;text-align:left;font:inherit;}
+#noryvio-consent-settings:hover{color:var(--accent);}
+@media(max-width:360px){#noryvio-consent{padding:16px}#noryvio-consent .nc-actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#noryvio-consent button{transition:none}}
