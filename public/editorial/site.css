@@ -147,3 +147,9 @@ body{isolation:isolate}#season-canvas{inset:0;z-index:-1;pointer-events:none;pos
 @media(max-width:800px){#home-gallery{gap:10px}.gallery-dots button{width:20px}.gallery-arrows button{width:36px;height:36px}.side-visual{padding:20px 10%}#home-gallery .work-caption{padding-bottom:8px}}
 /* Fit the entire desktop preview within a typical viewport, without cropping. */
 @media(min-width:801px){#home-gallery .concept-shot{max-width:min(980px,max(360px,calc((100svh - 245px) * 1.6)))}#home-gallery .project-art{padding:clamp(16px,2vw,28px)}}
+
+/* Portfolio preview integrity: screenshots must never be cropped or zoomed. */
+.about-work-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(12px,2vw,24px)}
+.about-work-media{display:block;aspect-ratio:auto;overflow:visible;background:var(--panel);min-width:0}
+.about-work-media img,.about-work:hover .about-work-media img{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;transform:none!important;transition:none!important}
+@media(max-width:800px){.about-work-grid{grid-template-columns:minmax(0,1fr)}}
