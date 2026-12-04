@@ -1,0 +1,2 @@
+/* Before first paint, follow the operating system unless explicitly selected. */
+(()=>{let saved;try{saved=localStorage.getItem('forma.theme.v1')}catch{}const theme=saved==='dark'||saved==='light'?saved:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='dark'?'#1c211b':'#f4f1e9';})();

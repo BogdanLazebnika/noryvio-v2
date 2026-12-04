@@ -117,3 +117,21 @@ body{isolation:isolate}#season-canvas{inset:0;z-index:-1;pointer-events:none;pos
 .editorial-social-nav .nory-glyph{width:14px;height:14px;margin-left:2px}
 .showcase-main .showcase-caption strong span .nory-glyph{width:1em;height:1em;vertical-align:middle}
 .overlay nav a .nory-glyph{vertical-align:middle}
+
+/* FORMA portfolio integration: native screenshots, uncropped. */
+.showcase-main.showcase-forma{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(12px,1.6vw,24px);padding:clamp(14px,2vw,30px);background:#d9dbce;color:#22271f;min-height:0;overflow:hidden;align-items:center}
+.showcase-main.showcase-forma:after{display:none}
+.forma-hero-label,.forma-hero-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;font-weight:600;letter-spacing:.035em}
+.forma-hero-footer>span:last-child{display:flex;align-items:center;gap:6px;text-align:right}
+.forma-hero-screen{width:100%;align-self:center;box-shadow:0 16px 36px #20251c26;border:1px solid #20251c2a;border-radius:4px;overflow:hidden;line-height:0;background:#1c211b}
+.forma-hero-screen img{display:block;width:100%;height:auto;object-fit:contain;transform:none;transition:none}
+.showcase-forma:hover .forma-hero-screen img{transform:none}
+.art-forma{background:#d9dbce;color:#22271f}.art-forma .concept-shot img{aspect-ratio:1440/900;object-fit:contain}.art-forma .concept-shot{background:#1c211b}
+.forma-case-intro,.forma-case-devices{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px)}
+.forma-case-intro h2,.forma-case-devices h2{font-size:clamp(32px,5vw,72px);line-height:1.03;margin:20px 0}.forma-case-intro p,.forma-case-devices p{max-width:64ch}
+.forma-case-stats{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid currentColor;padding-top:20px}.forma-case-stats dt{font-size:clamp(30px,5vw,64px);letter-spacing:-.06em;line-height:1}.forma-case-stats dd{margin:8px 0 0;font-size:12px}
+.forma-case-preview{display:block;background:#d9dbce;color:#22271f;padding:clamp(14px,3vw,48px);margin:clamp(30px,5vw,72px) 0;text-decoration:none}.forma-case-preview img{display:block;width:100%;height:auto;box-shadow:0 16px 36px #20251c26}.forma-case-preview>span{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:14px;margin-top:16px}
+.forma-case-devices{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);background:transparent}.forma-case-devices>div:first-child{background:#d9dbce;padding:clamp(18px,4vw,48px);display:grid;place-items:center}.forma-case-devices img{display:block;width:min(100%,390px);height:auto;border:1px solid #20251c35;border-radius:12px;box-shadow:0 18px 40px #0003}.forma-case-note{font-size:13px;margin:24px 0}.forma-case-devices .case-summary{margin:20px 0}
+@media(max-width:800px){.forma-case-intro,.forma-case-devices{grid-template-columns:1fr}.forma-case-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.forma-case-devices>div:first-child{padding:24px}.forma-case-devices img{max-width:270px}.showcase-main.showcase-forma{min-height:0;gap:12px}.forma-hero-label,.forma-hero-footer{font-size:10px}}
+
+.forma-case-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.forma-case-top>span{font-size:13px}.forma-case-top+.forma-case-preview{margin-top:18px}.forma-case-intro{margin:clamp(30px,5vw,72px) 0}

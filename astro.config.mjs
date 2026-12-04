@@ -2,6 +2,7 @@
 import { defineConfig } from "astro/config";
 import { loadEnv } from "vite";
 import { localContactMiddleware } from "./src/editorial/dev-contact.mjs";
+import { localFormaMiddleware } from "./src/editorial/dev-forma.mjs";
 
 /**
  * NORYVIO 2.0
@@ -31,6 +32,13 @@ export default defineConfig({
   ...(siteUrl ? { site: siteUrl } : {}),
   // Only the local development server registers this middleware.
   vite: { plugins: [{
+    name: "noryvio-local-forma",
+    apply: "serve",
+    enforce: "pre",
+    configureServer(server) {
+      server.middlewares.use(localFormaMiddleware(server.config.publicDir));
+    },
+  }, {
     name: "noryvio-local-contact",
     apply: "serve",
     configureServer(server) {
