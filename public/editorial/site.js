@@ -39,11 +39,11 @@ for(const card of $$('[data-tilt]')){
  card.addEventListener('pointermove',e=>{if(!desktopPointer.matches||motion.matches||e.pointerType!=='mouse')return;const r=card.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width*2-1,-1,1),y=clamp((e.clientY-r.top)/r.height*2-1,-1,1);target=[-y*9,x*12,-5+x*2,x*6,y*6];start()},{passive:true});
  card.addEventListener('pointerleave',reset);card.addEventListener('blur',reset);desktopPointer.addEventListener('change',reset);motion.addEventListener('change',reset);
 }
-// On small screens, native swipe + scroll snap, with real accessible controls.
-const gallery=$('#home-gallery');if(gallery){const cards=$$('.work-card',gallery),dots=$$('[data-gallery-index]'),counter=$('.gallery-count'),arrows=$$('[data-gallery-step]'),mq=matchMedia('(max-width: 800px)');let index=0,queued=false;
+// Full-width project gallery on every screen.
+const gallery=$('#home-gallery');if(gallery){const cards=$$('.work-card',gallery),dots=$$('[data-gallery-index]'),counter=$('.gallery-count'),arrows=$$('[data-gallery-step]');let index=0,queued=false;
  function render(){if(counter)counter.textContent=`${String(index+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}`;dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===index)));arrows.forEach(b=>b.disabled=Number(b.dataset.galleryStep)<0?index===0:index===cards.length-1)}
  function go(i){index=clamp(i,0,cards.length-1);gallery.scrollTo({left:cards[index].offsetLeft-cards[0].offsetLeft,behavior:motion.matches?'instant':'smooth'});render()}
- function update(){queued=false;if(!mq.matches)return;const left=gallery.scrollLeft;index=cards.reduce((best,c,i)=>Math.abs(c.offsetLeft-cards[0].offsetLeft-left)<Math.abs(cards[best].offsetLeft-cards[0].offsetLeft-left)?i:best,0);render()}
+ function update(){queued=false;const left=gallery.scrollLeft;index=cards.reduce((best,c,i)=>Math.abs(c.offsetLeft-cards[0].offsetLeft-left)<Math.abs(cards[best].offsetLeft-cards[0].offsetLeft-left)?i:best,0);render()}
  gallery.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});for(const d of dots)d.addEventListener('click',()=>go(Number(d.dataset.galleryIndex)));for(const b of arrows)b.addEventListener('click',()=>go(index+Number(b.dataset.galleryStep)));gallery.addEventListener('keydown',e=>{if(e.target!==gallery)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1))}});gallery.tabIndex=0;gallery.setAttribute('aria-label',t('Галерея проєктів','Project gallery'));render();
 }
 // Seasonal decoration: enabled by default on desktop, mobile opt-in, respects reduced motion.

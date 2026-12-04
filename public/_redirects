@@ -4,3 +4,6 @@
 /portfolio/ /templates/ 301
 /en/portfolio /en/templates/ 301
 /en/portfolio/ /en/templates/ 301
+
+/demo/commerce /demo/wave/ 301
+/demo/commerce/ /demo/wave/ 301

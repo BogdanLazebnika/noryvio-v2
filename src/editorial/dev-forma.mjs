@@ -3,14 +3,18 @@ import { resolve } from 'node:path';
 
 // Only handle the FORMA demo's known HTML documents; Vite serves other assets.
 const pages = new Set(['index','architecture','brief-guide','contact','daylight','forest','gallery','interior','interiors','journal','light','materials','projects','services','studio','support']);
-const prefix = '/demo/forma';
+const wavePages = new Set(['index','about','air','cart','catalog','checkout','compare','delivery','dock','favorites','glide','link','mono','nova','orbit','pulse','volt']);
 
 export function localFormaMiddleware(publicDir) {
-  const root = resolve(publicDir, 'demo', 'forma');
   return async (req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
     const [pathname, query] = (req.url || '').split(/\?(.*)/s, 2);
-    if (pathname !== prefix && !pathname.startsWith(prefix + '/')) return next();
+    if (pathname === '/demo/commerce' || pathname === '/demo/commerce/') { res.writeHead(302, { Location: '/demo/wave/' + (query === undefined ? '' : '?' + query), 'Cache-Control': 'no-store' }); return res.end(); }
+    const demo = ['forma','wave'].find(d => pathname === '/demo/' + d || pathname.startsWith('/demo/' + d + '/'));
+    if (!demo) return next();
+    const prefix = '/demo/' + demo;
+    const root = resolve(publicDir, 'demo', demo);
+    const allowed = demo === 'wave' ? wavePages : pages;
     const search = query === undefined ? '' : '?' + query;
     const relative = pathname.slice(prefix.length);
     if (relative === '' || relative === '/en') {
@@ -21,7 +25,7 @@ export function localFormaMiddleware(publicDir) {
     if (!match) return next();
     const lang = match[1] || '';
     const page = match[2] || 'index';
-    if (!pages.has(page)) return next();
+    if (!allowed.has(page)) return next();
     // Relative links in the standalone HTML need the document's real directory.
     if (match[2] && match[3] !== '.html') {
       const target = page === 'index' ? `${prefix}/${lang}` : `${prefix}/${lang}${page}.html`;
