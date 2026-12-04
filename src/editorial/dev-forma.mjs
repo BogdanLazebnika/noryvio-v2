@@ -7,6 +7,8 @@ const wavePages = new Set(['index','about','air','cart','catalog','checkout','co
 
 const apexPages = new Set(['index','services','polishing','ceramic','interior','complete','works','studio','booking','wash','ppf']);
 
+const elanPages = new Set(['index','services','hair','nails','brows','care','pricing','team','studio','gallery','booking','contact']);
+const beautyLegacy = new Map([['',''],['services','services.html'],['price','pricing.html'],['pricing','pricing.html'],['masters','team.html'],['team','team.html'],['about','studio.html'],['gallery','gallery.html'],['booking','booking.html'],['contacts','contact.html'],['contact','contact.html']]);
 const mokaPages = new Set(['index','menu','studio','events','gallery','booking','order','contact']);
 const coffeeLegacy = new Map([['', ''], ['menu', 'menu.html'], ['about', 'studio.html'], ['events', 'events.html'], ['gallery', 'gallery.html'], ['checkout', 'order.html'], ['contacts', 'contact.html']]);
 
@@ -18,11 +20,13 @@ export function localFormaMiddleware(publicDir) {
     if (pathname === '/demo/detailing' || pathname === '/demo/detailing/') { res.writeHead(302, { Location: '/demo/apex/' + (query === undefined ? '' : '?' + query), 'Cache-Control': 'no-store' }); return res.end(); }
     const coffee = /^\/demo\/coffee(?:\/([a-z]+)(?:\.html|\/)?)?\/?$/.exec(pathname);
     if(coffee && coffeeLegacy.has(coffee[1] || '')) { res.writeHead(302,{Location:'/demo/moka/'+coffeeLegacy.get(coffee[1]||'')+(query===undefined?'':'?'+query),'Cache-Control':'no-store'}); return res.end(); }
-    const demo = ['forma','wave','apex','moka'].find(d => pathname === '/demo/' + d || pathname.startsWith('/demo/' + d + '/'));
+    const beauty = /^\/demo\/beauty(?:\/([a-z-]+)(?:\.html|\/)?)?\/?$/.exec(pathname);
+    if(beauty && beautyLegacy.has(beauty[1] || '')) { res.writeHead(302,{Location:'/demo/elan/'+beautyLegacy.get(beauty[1]||'')+(query===undefined?'':'?'+query),'Cache-Control':'no-store'}); return res.end(); }
+    const demo = ['forma','wave','apex','moka','elan'].find(d => pathname === '/demo/' + d || pathname.startsWith('/demo/' + d + '/'));
     if (!demo) return next();
     const prefix = '/demo/' + demo;
     const root = resolve(publicDir, 'demo', demo);
-    const allowed = demo === 'moka' ? mokaPages : demo === 'apex' ? apexPages : demo === 'wave' ? wavePages : pages;
+    const allowed = demo === 'elan' ? elanPages : demo === 'moka' ? mokaPages : demo === 'apex' ? apexPages : demo === 'wave' ? wavePages : pages;
     const search = query === undefined ? '' : '?' + query;
     const relative = pathname.slice(prefix.length);
     if (relative === '' || relative === '/en') {

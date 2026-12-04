@@ -100,3 +100,37 @@
 /demo/coffee/contacts /demo/moka/contact.html 301
 /demo/coffee/contacts/ /demo/moka/contact.html 301
 /demo/coffee/contacts.html /demo/moka/contact.html 301
+
+# ÉLAN replaces the legacy beauty demonstration.
+/demo/beauty /demo/elan/ 301
+/demo/beauty/ /demo/elan/ 301
+/demo/beauty/services /demo/elan/services.html 301
+/demo/beauty/services/ /demo/elan/services.html 301
+/demo/beauty/services.html /demo/elan/services.html 301
+/demo/beauty/price /demo/elan/pricing.html 301
+/demo/beauty/price/ /demo/elan/pricing.html 301
+/demo/beauty/price.html /demo/elan/pricing.html 301
+/demo/beauty/pricing /demo/elan/pricing.html 301
+/demo/beauty/pricing/ /demo/elan/pricing.html 301
+/demo/beauty/pricing.html /demo/elan/pricing.html 301
+/demo/beauty/masters /demo/elan/team.html 301
+/demo/beauty/masters/ /demo/elan/team.html 301
+/demo/beauty/masters.html /demo/elan/team.html 301
+/demo/beauty/team /demo/elan/team.html 301
+/demo/beauty/team/ /demo/elan/team.html 301
+/demo/beauty/team.html /demo/elan/team.html 301
+/demo/beauty/about /demo/elan/studio.html 301
+/demo/beauty/about/ /demo/elan/studio.html 301
+/demo/beauty/about.html /demo/elan/studio.html 301
+/demo/beauty/gallery /demo/elan/gallery.html 301
+/demo/beauty/gallery/ /demo/elan/gallery.html 301
+/demo/beauty/gallery.html /demo/elan/gallery.html 301
+/demo/beauty/booking /demo/elan/booking.html 301
+/demo/beauty/booking/ /demo/elan/booking.html 301
+/demo/beauty/booking.html /demo/elan/booking.html 301
+/demo/beauty/contacts /demo/elan/contact.html 301
+/demo/beauty/contacts/ /demo/elan/contact.html 301
+/demo/beauty/contacts.html /demo/elan/contact.html 301
+/demo/beauty/contact /demo/elan/contact.html 301
+/demo/beauty/contact/ /demo/elan/contact.html 301
+/demo/beauty/contact.html /demo/elan/contact.html 301
