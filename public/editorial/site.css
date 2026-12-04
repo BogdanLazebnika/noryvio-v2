@@ -256,3 +256,21 @@ body{isolation:isolate}#season-canvas{inset:0;z-index:-1;pointer-events:none;pos
  .gallery-dots{gap:12px}
  .gallery-dots button{flex:0 0 36px;width:36px;min-width:36px}
 }
+
+/* Desktop portfolio stack: every sheet fully masks the previous one.
+   Keep the original sticky motion, intrinsic screenshots and mobile carousel. */
+@media (min-width:801px) and (min-height:600px) and (prefers-reduced-motion:no-preference) {
+  #home-gallery { grid-auto-rows:1fr; align-items:stretch; }
+  #home-gallery .work-card {
+    align-self:stretch;
+    isolation:isolate;
+    overflow:clip;
+  }
+  #home-gallery .work-visual:focus-visible { outline-offset:-3px; }
+  @media (hover:hover) and (pointer:fine) {
+    #home-gallery .work-visual:hover .project-art {
+      outline:1px solid var(--accent);
+      outline-offset:-1px;
+    }
+  }
+}
