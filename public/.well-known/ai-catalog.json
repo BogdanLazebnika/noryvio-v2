@@ -1,0 +1,12 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:noryvio.dev:public:service-catalog",
+      "displayName": "Noryvio public website services and base pricing",
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://noryvio.dev/.well-known/noryvio-openapi.json",
+      "description": "Read the public Noryvio website development service catalog and indicative base prices in UAH. Read-only; does not submit leads, accept orders, or process payments.",
+      "representativeQueries": ["What does a landing page cost at Noryvio?", "Compare Noryvio website development packages", "Яка базова вартість інтернет-магазину Noryvio?"]
+    }
+  ]
+}

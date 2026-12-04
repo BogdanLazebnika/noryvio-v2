@@ -1,0 +1,45 @@
+import {profiles,email} from './brand.mjs';
+export const origin='https://noryvio.dev';
+export const live=process.env.NORYVIO_LIVE==='true' && process.env.NORYVIO_SITE_URL?.replace(/\/$/,'')===origin && (!process.env.CF_PAGES || process.env.CF_PAGES_BRANCH==='main');
+const orgId=origin+'/#organization', siteId=origin+'/#website';
+const descriptions={
+ home:['Розробка сайтів під ключ в Україні: лендінги, корпоративні сайти та інтернет-магазини. Перегляньте живі демо, базові ціни й калькулятор Noryvio.','Custom web design and development in Ukraine. Explore live landing page, business website and store demos, base prices and the Noryvio calculator.'],
+ services:['Послуги веброзробки Noryvio: дизайн, адаптивна верстка, форми, базове SEO та запуск. Порівняйте лендінг, корпоративний сайт та магазин.','Explore Noryvio web development services: design, responsive layouts, forms, basic SEO and launch. Compare landing pages, business sites and stores.'],
+ 'services/landing-page':['Створення лендінгу під ключ для реклами та заявок. Адаптивний дизайн, до 7 базових секцій, форма, запуск і калькулятор вартості.','Custom landing page development for campaigns and enquiries. Responsive design, up to seven base sections, lead form and launch. Explore pricing.'],
+ 'services/corporate-website':['Розробка корпоративного сайту: окремі сторінки послуг, контакти, форми, адаптивність і базове SEO. Перегляньте пакет та розрахуйте вартість.','Business website development with dedicated service pages, contact forms, responsive design and basic SEO. Explore the package and estimate the cost.'],
+ 'services/online-store':['Розробка інтернет-магазину з каталогом, картками товарів, кошиком та замовленнями. Перегляньте демонстрацію і базову вартість.','Online store development with a catalog, product pages, cart and ordering. Explore the live demo and base package pricing.'],
+ works:['Портфоліо дизайн-концептів Noryvio: інтерактивні демосайти магазинів, кав’ярні, салону краси, клінінгу та автодетейлінгу.','Explore Noryvio design concepts and interactive demos for e-commerce, coffee, beauty, cleaning and auto detailing.'],
+ pricing:['Скільки коштує створити сайт? Базові пакети Noryvio, повна ціна, аванс, щомісячні платежі та інтерактивний калькулятор.','How much does a website cost? Explore base Noryvio packages, full costs, deposits, monthly instalments and an interactive estimate calculator.'],
+ blog:['Блог Noryvio для бізнесу: вартість веброзробки, вибір формату сайту, підготовка матеріалів та SEO нового сайту.','Noryvio journal for businesses: website costs, choosing the right format, preparing materials and SEO for new websites.'],
+ about:['Ідея Noryvio, принципи вебдизайну та розробки, демонстраційні проєкти, етапи співпраці й відповіді на поширені запитання.','Discover the idea behind Noryvio, design and development principles, demo projects, collaboration process and frequently asked questions.'],
+ contact:['Обговоріть створення сайту з Noryvio. Виберіть формат, опишіть завдання й залиште контакти або напишіть на пошту.','Discuss your website project with Noryvio. Choose a format, describe your brief and leave your contact details, or email us directly.'],
+ lab:['Інтерактивна дизайн-лабораторія Noryvio: приміряйте кольори, тему, композицію та формат майбутнього сайту на комп’ютері й телефоні.','Try website styles in the Noryvio design lab. Compare colours, themes, layouts and website formats in desktop and mobile previews.'],
+ 'legal/privacy':['Політика конфіденційності Noryvio: обробка контактних даних, форми звернень, захист від спаму та права користувачів.',''],
+ 'legal/terms':['Умови співпраці з Noryvio: статус проєкту, погодження робіт, запуск і супровід сайту.',''],
+ 'legal/payment-terms':['Умови оплати Noryvio: запланована модель розрахунків, аванс, щомісячні платежі та супровід.',''],
+ '404':['Сторінку не знайдено. Поверніться на головну Noryvio.','Page not found. Return to Noryvio.']
+};
+export function metadata(ui,route,lang){
+ const original=ui.meta();const idx=lang==='uk'?0:1;
+ let title=original.title, description=descriptions[route]?.[idx]||original.description;
+ if(route==='home')title=idx?'Web design & development in Ukraine — Noryvio':'Розробка сайтів під ключ в Україні — Noryvio';
+ if(route==='services')title=idx?'Website development services — Noryvio':'Послуги створення сайтів — Noryvio';
+ if(route==='pricing')title=idx?'Website pricing & cost calculator — Noryvio':'Вартість створення сайту — ціни та калькулятор | Noryvio';
+ if(route.startsWith('works/')){const p=ui.projects.find(x=>x.id===route.split('/')[1]);description=idx?`${p.en}: ${p.feature[1]}. Explore the responsive Noryvio design concept and open the interactive demonstration website.`:`${p.uk}: ${p.feature[0]}. Перегляньте адаптивний дизайн-концепт Noryvio та відкрийте інтерактивний демонстраційний сайт.`;}
+ return {title,description};
+}
+export function structuredData({route,lang,ui,meta,canonical,routePath,blogPosts,image}){
+ const idx=lang==='uk'?0:1;const organization={'@type':'Organization','@id':orgId,name:'Noryvio',url:origin,logo:{'@type':'ImageObject',url:origin+'/editorial/mark-512.png'},email,sameAs:profiles.map(p=>p.url)};
+ const website={'@type':'WebSite','@id':siteId,name:'Noryvio',url:origin,inLanguage:['uk','en'],publisher:{'@id':orgId}};
+ const page={'@type':route==='about'?'AboutPage':route==='contact'?'ContactPage':['services','works','blog'].includes(route)?'CollectionPage':'WebPage','@id':canonical+'#webpage',url:canonical,name:meta.title,description:meta.description,inLanguage:lang,isPartOf:{'@id':siteId},about:{'@id':orgId},primaryImageOfPage:{'@type':'ImageObject',url:image}};
+ const graph=[organization,website,page];
+ if(route!=='home'){
+ const root=route.split('/')[0];const crumbs=[{name:idx?'Home':'Головна',item:origin+routePath('home',lang)}];
+ if(route.includes('/')&&['services','works','blog'].includes(root))crumbs.push({name:({services:idx?'Services':'Послуги',works:idx?'Work':'Роботи',blog:idx?'Journal':'Блог'})[root],item:origin+routePath(root,lang)});
+ crumbs.push({name:meta.title.replace(/\s+[—|]\s+Noryvio$/,''),item:canonical});
+ const breadcrumb={'@type':'BreadcrumbList','@id':canonical+'#breadcrumb',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,...c}))};graph.push(breadcrumb);page.breadcrumb={'@id':breadcrumb['@id']};
+ }
+ if(route.startsWith('services/')){const service=ui.services.find(s=>s.id===route.split('/')[1]);graph.push({'@type':'Service','@id':canonical+'#service',name:idx?service.en:service.uk,description:meta.description,url:canonical,provider:{'@id':orgId},areaServed:{'@type':'Country',name:'Ukraine'},serviceType:idx?service.en:service.uk});page.mainEntity={'@id':canonical+'#service'};}
+ if(route.startsWith('blog/')&&lang==='uk'){const post=blogPosts.find(p=>p.slug===route.split('/')[1]);if(post){graph.push({'@type':'BlogPosting','@id':canonical+'#article',headline:post.title,description:post.description,image:[image],datePublished:post.publishedAt,dateModified:post.updatedAt,inLanguage:lang,mainEntityOfPage:{'@id':page['@id']},author:{'@id':orgId},publisher:{'@id':orgId}});page.mainEntity={'@id':canonical+'#article'};}}
+ return {'@context':'https://schema.org','@graph':graph};
+}

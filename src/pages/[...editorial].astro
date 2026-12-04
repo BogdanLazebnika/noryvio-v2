@@ -1,0 +1,7 @@
+---
+import EditorialPage from '../editorial/Page.astro';
+import { entries } from '../editorial/site.mjs';
+export function getStaticPaths(){return entries.filter(item=>item.route!=='404').map(({path,route,lang})=>({params:{editorial:path.replace(/^\/|\/$/g,'')||undefined},props:{route,lang}}));}
+const { route,lang }=Astro.props;
+---
+<EditorialPage route={route} lang={lang} />

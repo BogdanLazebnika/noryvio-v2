@@ -1,5 +1,7 @@
 
 import { defineConfig } from "astro/config";
+import { loadEnv } from "vite";
+import { localContactMiddleware } from "./src/editorial/dev-contact.mjs";
 
 /**
  * NORYVIO 2.0
@@ -27,15 +29,16 @@ if (siteUrl && !/^https:\/\/[^/]+\/?$/.test(siteUrl)) {
 
 export default defineConfig({
   ...(siteUrl ? { site: siteUrl } : {}),
+  // Only the local development server registers this middleware.
+  vite: { plugins: [{
+    name: "noryvio-local-contact",
+    apply: "serve",
+    configureServer(server) {
+      const env = loadEnv(server.config.mode, server.config.envDir || process.cwd(), "PUBLIC_");
+      const endpoint = process.env.PUBLIC_CONTACT_ENDPOINT ?? env.PUBLIC_CONTACT_ENDPOINT;
+      server.middlewares.use(localContactMiddleware(endpoint));
+    },
+  }] },
   output: "static",
-
-  i18n: {
-    defaultLocale: "uk",
-
-    locales: ["uk", "en"],
-
-    routing: {
-      prefixDefaultLocale: false
-    }
-  }
+  trailingSlash: "always",
 });

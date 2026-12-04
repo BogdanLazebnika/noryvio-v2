@@ -19,7 +19,7 @@ interface Props {
 const { title, description, noindex = false, ogImage, alternatePaths } = Astro.props;
 
 // Keep existing staging protections until the real domain and public SEO launch are ready.
-const searchIndexReady = process.env.NORYVIO_LIVE === "true" && Boolean(Astro.site);
+const searchIndexReady = process.env.NORYVIO_LIVE === "true" && Boolean(Astro.site) && (!process.env.CF_PAGES || process.env.CF_PAGES_BRANCH === "main");
 const shouldNoindex = noindex || !searchIndexReady;
 const lang = getLangFromUrl(Astro.url);
 const isUkrainian = lang === "uk";

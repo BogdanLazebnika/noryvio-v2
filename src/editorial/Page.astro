@@ -1,0 +1,10 @@
+---
+import { pageModel } from './site.mjs';
+const { route, lang } = Astro.props;
+const model=pageModel({route,lang,endpoint:import.meta.env.PUBLIC_CONTACT_ENDPOINT||'',sitekey:import.meta.env.PUBLIC_TURNSTILE_SITEKEY||'',localContact:import.meta.env.DEV});
+---
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head><Fragment set:html={model.head} /></head>
+  <body data-route={route}><Fragment set:html={model.body} /></body>
+</html>
