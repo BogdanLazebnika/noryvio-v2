@@ -10,7 +10,18 @@ const denied = {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'den
 let choice = readChoice(), started = false;
 function readChoice(){try{const x=JSON.parse(localStorage.getItem(KEY));return x && ['allow','deny'].includes(x.choice) && Number.isFinite(x.at) && Date.now()-x.at>=0 && Date.now()-x.at<MAX_AGE ? x.choice : null;}catch{return null;}}
 function saveChoice(value){choice=value;try{localStorage.setItem(KEY,JSON.stringify({choice:value,at:Date.now()}));}catch{}}
-function cleanUrl(){return location.origin+location.pathname;}
+function cleanUrl() {
+  const url = new URL(location.origin + location.pathname);
+  const params = new URLSearchParams(location.search);
+  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content', 'utm_term', 'utm_source_platform'];
+  for (const key of keys) {
+    const value = params.get(key);
+    if (value && /^[a-zA-Z0-9_-]{1,80}$/.test(value)) {
+      url.searchParams.set(key, value);
+    }
+  }
+  return url.href;
+}
 function cleanReferrer(){try{const u=new URL(document.referrer);return ['http:','https:'].includes(u.protocol)?u.origin+'/':'';}catch{return '';}}
 function clearCookies(){for(const item of document.cookie.split(';')){const name=item.split('=')[0].trim();if(name!=='_ga'&&!name.startsWith('_ga_'))continue;for(const domain of ['', '; Domain=noryvio.dev', '; Domain=.noryvio.dev'])document.cookie=`${name}=; Max-Age=0; Path=/${domain}; SameSite=Lax; Secure`;}}
 function tag(){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};return window.gtag;}
@@ -41,7 +52,7 @@ if(panel&&settings){
 }
 window.addEventListener('noryvio:analytics',e=>{
  if(!started||choice!=='allow'||!production||!allowed.has(e.detail?.event))return;
- // Do not forward raw event details, input values, query strings or contact data.
+ // Do not forward raw event details, input values, unapproved URL parameters or contact data.
  window.gtag('event',e.detail.event,{send_to:ID,site_language:document.documentElement.lang==='en'?'en':'uk',page_location:cleanUrl(),page_referrer:cleanReferrer()});
 });
 
