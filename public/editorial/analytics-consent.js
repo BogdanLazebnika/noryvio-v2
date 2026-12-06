@@ -5,7 +5,7 @@ const MAX_AGE = 180 * 86400000;
 const production = location.protocol === 'https:' && location.hostname === 'noryvio.dev';
 const panel = document.getElementById('noryvio-consent');
 const settings = document.getElementById('noryvio-consent-settings');
-const allowed = new Set(['demo_open','calculator_start','calculator_complete','contact_start','generate_lead','social_click','language_switch']);
+const allowed = new Set(['demo_open','calculator_start','calculator_complete','contact_start','generate_lead','social_click','language_switch','telegram_click']);
 const denied = {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
 let choice = readChoice(), started = false;
 function readChoice(){try{const x=JSON.parse(localStorage.getItem(KEY));return x && ['allow','deny'].includes(x.choice) && Number.isFinite(x.at) && Date.now()-x.at>=0 && Date.now()-x.at<MAX_AGE ? x.choice : null;}catch{return null;}}

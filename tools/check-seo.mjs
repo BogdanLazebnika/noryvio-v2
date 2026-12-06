@@ -25,7 +25,7 @@ for(const entry of entries){
  const alt=[...actual.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
  const other=indexEntries.some(p=>p.route===entry.route&&p.lang!==entry.lang);
  assert.equal(alt.length,expected&&other?3:0,entry.path+' hreflang');for(const [,l,u] of alt){assert(indexEntries.some(p=>origin+p.path===u&&p.lang===(l==='x-default'?'uk':l)));alternateLinks++;}
- const ld=get(actual,/<script type="application\/ld\+json">([^<]+)<\/script>/);assert.equal(Boolean(ld),expected);if(ld){const graph=JSON.parse(ld)['@graph'];assert(graph.some(x=>x['@type']==='Organization'&&x.sameAs.length===3));jsonGraphs++;}
+ const ld=get(actual,/<script type="application\/ld\+json">([^<]+)<\/script>/);assert.equal(Boolean(ld),expected);if(ld){const graph=JSON.parse(ld)['@graph'];assert(graph.some(x=>x['@type']==='Organization'&&x.sameAs.length===profiles.length&&profiles.every(p=>x.sameAs.includes(p.url))));jsonGraphs++;}
  for(const p of profiles)assert(actual.includes(`href="${p.url}"`),entry.path+' missing social');assert(actual.includes(`mailto:${email}`));
 }
 const sitemap=dist?file('dist/sitemap.xml'):sitemapXml();const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);assert.deepEqual(urls,live?indexEntries.map(x=>origin+x.path):[]);

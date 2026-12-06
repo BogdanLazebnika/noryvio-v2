@@ -1,6 +1,6 @@
 // Local event contract only. No cookies, storage, external requests or personal data.
 // A consent-aware analytics adapter may subscribe to noryvio:analytics later.
-const allowed = new Set(['demo_open','calculator_start','calculator_complete','contact_start','generate_lead','social_click','language_switch']);
+const allowed = new Set(['demo_open','calculator_start','calculator_complete','contact_start','generate_lead','social_click','language_switch','telegram_click']);
 const route = document.body.dataset.route || '';
 const language = document.documentElement.lang === 'en' ? 'en' : 'uk';
 const seen = new Set();
@@ -17,6 +17,7 @@ document.addEventListener('click', e => {
     const url = new URL(a.href, location.href);
     if (url.origin === location.origin && url.pathname.startsWith('/demo/')) emit('demo_open');
     if (a.id === 'lang') emit('language_switch');
+    if (url.hostname === 't.me' && url.pathname.replace(/\/$/, '') === '/noryvio') { emit('social_click'); emit('telegram_click'); }
     if (['www.instagram.com','instagram.com','www.tiktok.com','tiktok.com','www.youtube.com','youtube.com'].includes(url.hostname)) emit('social_click');
     if (a.closest('#result') && /^(\/en)?\/contact\/$/.test(url.pathname)) emit('calculator_complete');
   }

@@ -20,8 +20,8 @@ function run({host='noryvio.dev',protocol='https:',saved=null,search='?email=pri
 let t=run();assert.equal(t.panel.hidden,false);t.emit('generate_lead');assert.equal(t.scripts.length,0);assert.equal(t.window.dataLayer,undefined);
 t.handlers.deny();assert.equal(t.panel.hidden,true);assert.equal(t.scripts.length,0);assert.equal(JSON.parse(t.store.get(key)).choice,'deny');t.handlers.settings();assert.equal(t.panel.hidden,false);
 t.handlers.allow();assert.equal(t.scripts.length,1);assert.equal(t.scripts[0].src,'https://www.googletagmanager.com/gtag/js?id='+ID);const commands=()=>t.window.dataLayer.map(x=>Array.from(x));let cmds=commands();assert.equal(cmds[0][2].analytics_storage,'denied');assert.equal(cmds[1][2].analytics_storage,'granted');assert.equal(cmds[1][2].ad_user_data,'denied');assert.equal(cmds[3][2].send_page_view,false);assert.equal(cmds[4][1],'page_view');
-for(const ev of ['demo_open','calculator_start','calculator_complete','contact_start','generate_lead','social_click','language_switch'])t.emit(ev);
-assert.equal(commands().length,12);assert(!JSON.stringify(commands()).includes('private@example.org'));t.emit('unknown');assert.equal(commands().length,12);
+for(const ev of ['demo_open','calculator_start','calculator_complete','contact_start','generate_lead','social_click','language_switch','telegram_click'])t.emit(ev);
+assert.equal(commands().length,13);assert(!JSON.stringify(commands()).includes('private@example.org'));t.emit('unknown');assert.equal(commands().length,13);
 t.handlers.allow();assert.equal(t.scripts.length,1);t.handlers.deny();assert.equal(t.window['ga-disable-'+ID],true);assert.equal(t.reloads,1);assert(t.cookieWrites.every(x=>x.startsWith('_ga')));let n=commands().length;t.emit('generate_lead');assert.equal(commands().length,n);
 for(const choice of ['deny','allow']){const a=run({saved:{choice,at:Date.now()}});assert.equal(a.panel.hidden,true);assert.equal(a.scripts.length,choice==='allow'?1:0);}
 const expired=run({saved:{choice:'allow',at:Date.now()-181*86400000}});assert.equal(expired.panel.hidden,false);assert.equal(expired.scripts.length,0);
@@ -33,5 +33,5 @@ const campaignCommands=campaign.window.dataLayer.map(x=>Array.from(x));
 assert.equal(campaignCommands[4][2].page_location,'https://noryvio.dev/en/contact/?utm_source=instagram&utm_medium=social&utm_campaign=beauty_ua');
 assert(!JSON.stringify(campaignCommands).includes('private@example.org'));
 assert(!JSON.stringify(campaignCommands).includes('token=secret'));
-for(const e of entries){const html=documentHtml(e);assert(html.includes('id="noryvio-consent"'));assert(html.includes('id="noryvio-consent-settings"'));assert(html.includes('/editorial/analytics-consent.js?v=2'));assert(!html.includes('googletagmanager.com'));}
-console.log('Consent, refusal, withdrawal, expiry, cross-tab withdrawal, 7 event allowlist, no raw form data, preview isolation and 58 page models verified (mock browser).');
+for(const e of entries){const html=documentHtml(e);assert(html.includes('id="noryvio-consent"'));assert(html.includes('id="noryvio-consent-settings"'));assert(html.includes('/editorial/analytics-consent.js?v=3'));assert(!html.includes('googletagmanager.com'));}
+console.log('Consent, refusal, withdrawal, expiry, cross-tab withdrawal, 8 event allowlist, no raw form data, preview isolation and 58 page models verified (mock browser).');
