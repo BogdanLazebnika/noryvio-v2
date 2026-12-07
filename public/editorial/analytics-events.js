@@ -17,7 +17,7 @@ document.addEventListener('click', e => {
     const url = new URL(a.href, location.href);
     if (url.origin === location.origin && url.pathname.startsWith('/demo/')) emit('demo_open');
     if (a.id === 'lang') emit('language_switch');
-    if (url.hostname === 't.me' && url.pathname.replace(/\/$/, '') === '/noryvio') { emit('social_click'); emit('telegram_click'); }
+    if (url.hostname === 't.me' && ['/noryvio','/noryviostudiobot'].includes(url.pathname.replace(/\/$/, '').toLowerCase())) { emit('social_click'); emit('telegram_click'); }
     if (['www.instagram.com','instagram.com','www.tiktok.com','tiktok.com','www.youtube.com','youtube.com'].includes(url.hostname)) emit('social_click');
     if (a.closest('#result') && /^(\/en)?\/contact\/$/.test(url.pathname)) emit('calculator_complete');
   }
