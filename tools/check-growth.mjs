@@ -18,4 +18,4 @@ for(const n of industries)for(const lang of ['uk','en']){
 for(const e of entries){const h=documentHtml(e);const og=h.match(/property="og:image" content="([^"]+)"/)[1];assert(existsSync('public'+new URL(og).pathname),og);}
 const js=readFileSync('public/editorial/site.js','utf8');assert(js.indexOf("if(!resp.ok||answer?.ok!==true)")<js.indexOf("new CustomEvent('noryvio:lead-confirmed')"));
 const events=readFileSync('public/editorial/analytics-events.js','utf8');assert(!/\b(fetch|sendBeacon|localStorage|sessionStorage)\b/.test(events));
-console.log('12 industry URLs, reciprocal navigation, 58 social assets and local analytics contract verified.');
+console.log('12 industry URLs, reciprocal navigation, all social assets and local analytics contract verified.');

@@ -34,4 +34,4 @@ assert.equal(campaignCommands[4][2].page_location,'https://noryvio.dev/en/contac
 assert(!JSON.stringify(campaignCommands).includes('private@example.org'));
 assert(!JSON.stringify(campaignCommands).includes('token=secret'));
 for(const e of entries){const html=documentHtml(e);assert(html.includes('id="noryvio-consent"'));assert(html.includes('id="noryvio-consent-settings"'));assert(html.includes('/editorial/analytics-consent.js?v=3'));assert(!html.includes('googletagmanager.com'));}
-console.log('Consent, refusal, withdrawal, expiry, cross-tab withdrawal, 8 event allowlist, no raw form data, preview isolation and 58 page models verified (mock browser).');
+console.log('Consent, refusal, withdrawal, expiry, cross-tab withdrawal, 8 event allowlist, no raw form data, preview isolation and all page models verified (mock browser).');

@@ -208,3 +208,408 @@ export const blogPosts = [
   }
 ];
 
+
+// SEO Growth V2 — original bilingual editorial content.
+blogPosts[0].sections.splice(1,0,{"heading": "Приклад базових цін Noryvio", "paragraphs": ["Лендінг — 7 870 грн, корпоративний сайт — 14 670 грн, інтернет-магазин — 24 870 грн. Це базові повні вартості пакетів Noryvio, а не середні ціни на ринку. Додаткові функції, наповнення й умови співпраці погоджуються окремо.", "Наприклад, корпоративний пакет охоплює до шести типових сторінок. За опублікованою моделлю 3 990 грн авансу та 12 платежів по 890 грн дають повну суму 14 670 грн. Умови такого графіка варто погодити перед замовленням."]});
+blogPosts[0].updatedAt="2026-12-10";
+blogPosts.push(...[
+  {
+    "slug": "vartist-korporatyvnoho-saytu",
+    "title": "Вартість корпоративного сайту: як розрахувати бюджет",
+    "excerpt": "Розбираємо базову ціну, структуру сторінок, додаткові функції та витрати на прикладі пакета Noryvio.",
+    "description": "Скільки коштує корпоративний сайт: базовий пакет Noryvio, розрахунок оплати, приклад структури та додаткові витрати.",
+    "intro": [
+      "Корпоративний сайт має презентувати компанію, пояснювати її послуги й допомагати відвідувачам звернутися за консультацією. Його бюджет залежить від змісту сторінок та функцій, а не просто від кількості розділів.",
+      "Нижче — приклад розрахунку на основі чинного базового пакета Noryvio, а не середня ціна по ринку."
+    ],
+    "sections": [
+      {
+        "heading": "Скільки коштує базова розробка",
+        "paragraphs": [
+          "Базова повна вартість корпоративного сайту в Noryvio — 14 670 грн. Пакет охоплює до шести типових сторінок, форми, базове SEO та вебаналітику. Обсяг контенту, умови оплати й конкретні інтеграції погоджуються окремо.",
+          "За опублікованою моделлю оплати частинами аванс становить 3 990 грн, а 12 платежів по 890 грн — 10 680 грн. Разом 14 670 грн. Доступність такого графіка необхідно погодити до початку робіт."
+        ]
+      },
+      {
+        "heading": "Приклад структури на шість сторінок",
+        "paragraphs": [
+          "Для компанії з двома самостійними напрямами можна запланувати головну, дві сторінки послуг, портфоліо, інформацію про компанію й контакти. Це приклад, а не обов’язковий набір."
+        ],
+        "bullets": [
+          "Головна: пропозиція та навігація до послуг.",
+          "Дві сторінки послуг: склад робіт, приклади й запит ціни.",
+          "Портфоліо: погоджені реальні роботи або явно позначені концепти.",
+          "Про компанію та контакти: команда, спосіб співпраці й форма звернення."
+        ]
+      },
+      {
+        "heading": "Коли бюджет зростає",
+        "paragraphs": [
+          "Додаткові мовні версії потребують перекладу, перевірки та підтримки. Інтеграція з CRM, календарем або внутрішнім обліком потребує уточнення доступу й правил обробки даних. Нестандартні калькулятори та особисті кабінети теж оцінюються окремо.",
+          "Вирішіть, які функції потрібні вже під час запуску, а які можна додати після перших звернень. Це допомагає не витрачати бюджет на неперевірені сценарії."
+        ]
+      },
+      {
+        "heading": "Що запитати до погодження ціни",
+        "paragraphs": [
+          "Попросіть перелік сторінок, кількість раундів правок, склад наповнення, критерії приймання, умови передавання доступів і регулярні витрати. Уточніть, хто продовжує домен та редагує тексти після запуску.",
+          "Сайт не гарантує певної кількості продажів. Оцінюйте його за доступністю інформації, роботою заявок та подальшими вимірюваннями."
+        ]
+      }
+    ],
+    "takeaway": "Порівнюйте базові пакети за однаковим обсягом і повною ціною.",
+    "category": "Бізнес",
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "readingMinutes": 4
+  },
+  {
+    "slug": "pidtrymka-saytu-pislya-zapusku",
+    "title": "Підтримка сайту після запуску: за що платить бізнес",
+    "excerpt": "Що варто обслуговувати після публікації та як відрізнити технічний супровід від нової розробки.",
+    "description": "Домен, хостинг, оновлення, резервні копії та ціни на опційний супровід сайту Noryvio після запуску.",
+    "intro": [
+      "Публікація сайту — це початок його використання. Навіть статичному сайту потрібні актуальні контакти, продовження домену та періодична перевірка форм. Інтернет-магазин має додаткові завдання: облік товарів, платежі й доставка.",
+      "Щоб планувати витрати, розділіть регулярну інфраструктуру, супровід та нові функції."
+    ],
+    "sections": [
+      {
+        "heading": "Регулярні витрати",
+        "paragraphs": [
+          "Домен продовжується за умовами реєстратора. Хостинг, пошта, платні API та сервіси бронювання мають власні тарифи. Уточніть, хто оплачує кожен сервіс і кому належать облікові записи."
+        ]
+      },
+      {
+        "heading": "Що перевіряти після запуску",
+        "paragraphs": [
+          "Для сайту послуг регулярно перевіряйте отримання тестової заявки, актуальність цін, контакти, посилання й відображення на телефоні. Для магазину додайте контроль оформлення замовлень і даних товарів."
+        ],
+        "bullets": [
+          "Зберігайте резервну копію коду та матеріалів.",
+          "Контролюйте терміни продовження домену й сервісів.",
+          "Оновлюйте залежності після перевірки сумісності.",
+          "Не передавайте секретні ключі у відкритих документах."
+        ]
+      },
+      {
+        "heading": "Скільки коштує супровід Noryvio",
+        "paragraphs": [
+          "На сторінці цін опційний супровід після дванадцяти місяців зазначено як 299 грн на місяць для лендингу, 499 грн для корпоративного сайту та 999 грн для магазину. Це опубліковані орієнтири пакетів, а не універсальний тариф. Конкретний перелік робіт і доступність послуги погоджуються окремо.",
+          "Не плутайте щомісячний платіж за розробку з оплатою супроводу. У калькуляторі ці суми розділені."
+        ]
+      },
+      {
+        "heading": "Що є новою розробкою",
+        "paragraphs": [
+          "Заміна контактів і виправлення погодженої технічної помилки відрізняються від створення нових сторінок, редизайну чи інтеграції нового сервісу. Попросіть письмово визначити, що входить у підтримку, а що оплачується за окремим кошторисом.",
+          "Якщо потрібна можливість самостійно змінювати контент, погодьте відповідний інтерфейс і навчання ще до запуску."
+        ]
+      }
+    ],
+    "takeaway": "Узгоджений перелік робіт і відповідальність за доступи важливіші за загальне слово «підтримка».",
+    "category": "Бізнес",
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "readingMinutes": 4
+  }
+]);
+export const englishBlogPosts = [
+  {
+    "slug": "skilky-koshtuye-sayt-dlya-biznesu",
+    "title": "How much does a business website cost? A practical budget guide",
+    "excerpt": "Compare project scope, full development prices and ongoing expenses before choosing a web studio.",
+    "description": "Understand website development costs, package prices, hosting, maintenance and payment schedules before requesting a quote.",
+    "intro": [
+      "A website budget starts with what the customer needs to do. A local salon may need a clear treatment list and a booking request; an online retailer needs a catalogue, product data and checkout. These are different projects even if both have similar-looking homepages.",
+      "Compare the entire cost of development and ownership rather than the first payment or the number of pages alone."
+    ],
+    "sections": [
+      {
+        "heading": "What is included in a development quote?",
+        "paragraphs": [
+          "A typical project involves discovery, information architecture, responsive design, implementation, content placement, form testing and launch. Confirm how much content the developer will prepare and how many revisions are included. A CMS, payments, stock synchronization or a second language can increase the scope."
+        ],
+        "bullets": [
+          "Landing page: one offer and a focused route to an enquiry.",
+          "Business website: dedicated service pages, company information and work examples.",
+          "Online store: product information, cart and order processing."
+        ]
+      },
+      {
+        "heading": "Example package prices at Noryvio",
+        "paragraphs": [
+          "Our published base totals are UAH 7,870 for a landing page, UAH 14,670 for a business website and UAH 24,870 for an online store. These are the studio’s indicative package prices, not global market averages or binding quotes. The business package covers up to six standard pages; extra work is scoped separately.",
+          "For international projects, agree the invoicing currency, exchange-rate basis if relevant, payment method and any applicable taxes before approving a quote."
+        ]
+      },
+      {
+        "heading": "Full price versus initial payment",
+        "paragraphs": [
+          "A deposit is not the entire cost. For example, the published business website plan totals UAH 14,670: UAH 3,990 initially plus twelve payments of UAH 890. Confirm whether this payment arrangement is available for your project and when ownership and access are transferred. Do not assume that hosting and support are included indefinitely."
+        ]
+      },
+      {
+        "heading": "Costs after launch",
+        "paragraphs": [
+          "Domains renew, and hosting, email, paid integrations and maintenance may have recurring fees. Ask who owns the domain and accounts, who monitors the site, and what happens if you change providers. A support plan should specify response expectations and included changes rather than promising unlimited work."
+        ]
+      },
+      {
+        "heading": "Compare quotes on the same scope",
+        "paragraphs": [
+          "Give each studio the same brief: pages, content, integrations, accessibility requirements, acceptance criteria and expected launch date. Ask for exclusions and recurring costs in writing. A lower initial price can be sensible for a small first release, as long as the missing features are not essential to the business."
+        ]
+      }
+    ],
+    "takeaway": "Compare the full price and the agreed deliverables, not just the advertised starting payment.",
+    "category": "Business & budget",
+    "publishedAt": "2026-11-10",
+    "updatedAt": "2026-12-10",
+    "readingMinutes": 4
+  },
+  {
+    "slug": "landing-chy-bagatostorinkovyi-sayt",
+    "title": "Landing page or multi-page website: which does your business need?",
+    "excerpt": "Choose the format that matches your offer, customer journey and plans for future content.",
+    "description": "Compare landing pages, multi-page business websites and online stores by purpose, navigation, content and search visibility.",
+    "intro": [
+      "The number of pages is not a quality metric. A focused landing page can support a single service effectively, while a larger site can confuse visitors if its navigation is unclear. Start with what the visitor should accomplish.",
+      "List your offers and the questions customers ask before contacting you. The answer often makes the right format obvious."
+    ],
+    "sections": [
+      {
+        "heading": "When a landing page is enough",
+        "paragraphs": [
+          "A landing page suits a single offer: an appointment, consultation, local service or campaign. Explain the benefit, show relevant work, answer objections and make the next step visible. Visitors should not need to navigate several menus to request a quote."
+        ],
+        "bullets": [
+          "One service or product is the priority.",
+          "You need a focused destination for a campaign.",
+          "You have limited content and one main action."
+        ]
+      },
+      {
+        "heading": "When separate pages make more sense",
+        "paragraphs": [
+          "If you offer distinct services, each may need its own explanation, photographs, prices or examples. A multi-page website lets customers explore only the information they need and gives you room for team profiles, work examples and a journal.",
+          "Search engines can discover pages that answer different needs, but more pages do not automatically mean better rankings. Avoid publishing near-identical service pages that merely substitute a keyword."
+        ]
+      },
+      {
+        "heading": "When you actually need a store",
+        "paragraphs": [
+          "An e-commerce website is a different scope. A customer selects a product, checks variants and availability, chooses delivery and completes an order. Product management, payment and fulfillment should be considered before implementation. If customers only need to request advice, a catalogue with an enquiry form may be sufficient."
+        ]
+      },
+      {
+        "heading": "A simple decision exercise",
+        "paragraphs": [
+          "Imagine a cleaning company with routine cleaning, deep cleaning and office work. One page may be enough to test a single offer. A business website is useful if each service has different terms, photographs and questions. A calculator can be added only when pricing rules are clear.",
+          "Write down the actions visitors need, then group related content. Build a small, coherent first release rather than paying for features you cannot yet maintain."
+        ]
+      }
+    ],
+    "takeaway": "Choose a website format based on the customer’s task, not the number of blocks in a design.",
+    "category": "Development",
+    "publishedAt": "2026-11-10",
+    "updatedAt": "2026-12-10",
+    "readingMinutes": 4
+  },
+  {
+    "slug": "seo-dlya-novoho-saytu",
+    "title": "SEO for a new website: what to prioritize before and after launch",
+    "excerpt": "A practical guide to crawlability, useful content, mobile performance and measuring search visibility.",
+    "description": "Learn how to prepare a new website for Google Search with clear structure, indexability, metadata, mobile usability and Search Console.",
+    "intro": [
+      "SEO starts before publication. A site needs to be accessible to search engines, understandable to visitors and useful for the search intent it addresses. A polished design alone cannot compensate for missing service information or accidentally blocked pages.",
+      "Technical preparation does not guarantee a ranking. Competition, relevance and the usefulness of the content matter, and a new site may need time to accumulate evidence of its performance."
+    ],
+    "sections": [
+      {
+        "heading": "Structure and search intent",
+        "paragraphs": [
+          "Give each important page one clear subject. Use descriptive headings, stable URLs, a unique title and a summary that accurately describes the content. Search engines may choose a different snippet when it better fits the query.",
+          "Use normal internal links from navigation, related services and articles so users and crawlers can find each important page."
+        ],
+        "bullets": [
+          "A readable page hierarchy and clear headings.",
+          "Helpful answers to actual customer questions.",
+          "Contextual links rather than a list of repeated keywords."
+        ]
+      },
+      {
+        "heading": "Indexability and language versions",
+        "paragraphs": [
+          "Check that production pages return a successful response, are not unintentionally marked noindex and are accessible to crawlers. Submit a sitemap with the canonical URLs you want indexed; a sitemap is a discovery aid, not an indexing guarantee.",
+          "For bilingual websites, publish complete content in each language at its own URL. Use reciprocal hreflang annotations and a suitable canonical on each version. Keep private, test or deliberately excluded demo pages out of the sitemap."
+        ]
+      },
+      {
+        "heading": "Mobile usability and loading performance",
+        "paragraphs": [
+          "Test the menu, text, forms and calls to action on actual phones. Give images intrinsic dimensions, use suitable image sizes and avoid loading unnecessary scripts. Prioritize visible content without making the page jump while it loads.",
+          "Lighthouse is useful for diagnosis, while field data reflects real users when enough measurements are available. Neither a perfect score nor a single lab run proves the site will rank highly."
+        ]
+      },
+      {
+        "heading": "Measure after publication",
+        "paragraphs": [
+          "Connect Search Console and monitor queries, impressions, clicks and indexed pages. If a page has impressions but no clicks, look at its ranking and the query intent before changing its title. If you use analytics, respect consent and distinguish test submissions from genuine leads.",
+          "Review trends over comparable periods. Improve pages that answer commercially relevant questions before creating more similar pages."
+        ]
+      }
+    ],
+    "takeaway": "Useful content, accessible pages and measured improvements are more valuable than promises of instant rankings.",
+    "category": "SEO",
+    "publishedAt": "2026-11-10",
+    "updatedAt": "2026-12-10",
+    "readingMinutes": 4
+  },
+  {
+    "slug": "yak-pidhotuvatysya-do-stvorennya-saytu",
+    "title": "How to prepare your business for website development",
+    "excerpt": "A practical checklist for the content, scope, ownership and decisions a developer needs before starting.",
+    "description": "Prepare a website brief with business goals, service descriptions, approved images, integrations, budget and launch responsibilities.",
+    "intro": [
+      "You do not need a formal technical specification to request a website. However, a clear offer and a small set of approved materials help the designer plan a realistic scope and avoid unnecessary revisions.",
+      "A short brief that explains how your customers make decisions is more useful than a long list of vague design wishes."
+    ],
+    "sections": [
+      {
+        "heading": "Define one primary goal",
+        "paragraphs": [
+          "Decide whether visitors should request a consultation, book a service, find directions or place an order. Describe your audience and the questions they ask before deciding. For example: a local detailing studio wants drivers to understand packages and request an inspection."
+        ]
+      },
+      {
+        "heading": "Gather essential content",
+        "paragraphs": [
+          "Prepare your service list, approximate prices or pricing rules, opening hours, brand assets and contact details. Use your own photographs or properly licensed material. Publish testimonials and client work only with appropriate permission."
+        ],
+        "bullets": [
+          "Business name, offer and audience.",
+          "Service descriptions, photos and brand guidelines.",
+          "Frequently asked questions and approved work examples.",
+          "Website references with a note explaining what you like."
+        ]
+      },
+      {
+        "heading": "Agree the technical requirements",
+        "paragraphs": [
+          "Identify booking, enquiries, catalogue, payments, delivery, multilingual content and analytics requirements. Decide whether you need to edit content yourself. Explain which existing tools must be connected and whether their providers offer suitable integrations.",
+          "If you already own a domain, agree how access will be granted securely. Never send passwords in an ordinary project chat. Clarify hosting, renewal, backups and the process for moving the website later."
+        ]
+      },
+      {
+        "heading": "Agree who approves the work",
+        "paragraphs": [
+          "Choose a contact person to gather materials and consolidate feedback. Write down the pages, features, review rounds, price, milestones and handover conditions. Confirm who will maintain product data or service prices once the website is live.",
+          "Before launch, review the site on a phone, test enquiry delivery with clearly marked test messages, check content accuracy and agree who handles incoming enquiries."
+        ]
+      }
+    ],
+    "takeaway": "A clear business goal and an agreed brief save more time than starting development without a shared scope.",
+    "category": "Project preparation",
+    "publishedAt": "2026-11-10",
+    "updatedAt": "2026-12-10",
+    "readingMinutes": 4
+  },
+  {
+    "slug": "vartist-korporatyvnoho-saytu",
+    "title": "Corporate website cost: how to plan a business website budget",
+    "excerpt": "Estimate a business website by scope, package prices, optional features and ownership costs.",
+    "description": "See an example corporate website budget, six-page scope, Noryvio package price and factors that affect the final quote.",
+    "intro": [
+      "A corporate website should explain the company, its services and how prospective customers can get in touch. Its cost depends on the content, features and delivery requirements rather than page count alone.",
+      "This example uses Noryvio’s published package, not a claim about average prices in other markets."
+    ],
+    "sections": [
+      {
+        "heading": "The base package and total price",
+        "paragraphs": [
+          "Noryvio lists a base business website price of UAH 14,670 for up to six standard pages, forms, basic SEO and analytics. The published instalment example is UAH 3,990 plus twelve payments of UAH 890, totaling UAH 14,670. Confirm the actual scope, payment availability and invoicing currency before ordering."
+        ]
+      },
+      {
+        "heading": "An example six-page structure",
+        "paragraphs": [
+          "A service company with two distinct offers might use a homepage, two service pages, a portfolio, an about page and a contact page. This is a planning example, not a requirement."
+        ],
+        "bullets": [
+          "Homepage: introduce the business and direct visitors to relevant services.",
+          "Service pages: explain scope, examples and quote requests.",
+          "Portfolio: approved projects or clearly labelled concepts.",
+          "About and contact: explain the team, process and enquiry route."
+        ]
+      },
+      {
+        "heading": "What increases the budget",
+        "paragraphs": [
+          "Extra languages need translation, review and ongoing updates. CRM integrations, appointment scheduling and custom calculations depend on the existing systems and workflow. A client portal or advanced CMS is a separate technical requirement.",
+          "Prioritize the features you need for launch; add optional capabilities after validating demand. For international work, agree the currency, taxes if applicable and ownership terms in the quotation."
+        ]
+      },
+      {
+        "heading": "Request a comparable quotation",
+        "paragraphs": [
+          "Ask for a written scope covering pages, revisions, content preparation, acceptance testing, account ownership and recurring expenses. Confirm which features are included and which are optional. A website is not a guarantee of sales; assess usability and actual lead generation after launch."
+        ]
+      }
+    ],
+    "takeaway": "Compare quotes with the same scope and the full cost.",
+    "category": "Business & budget",
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "readingMinutes": 4
+  },
+  {
+    "slug": "pidtrymka-saytu-pislya-zapusku",
+    "title": "Website maintenance after launch: what should a business budget for?",
+    "excerpt": "Separate recurring infrastructure costs, technical maintenance and new development before agreeing a support plan.",
+    "description": "Understand post-launch website maintenance, domain renewals, testing, backups and optional Noryvio support pricing.",
+    "intro": [
+      "Launching a site begins its operational life. A service site still needs accurate contact details and reliable enquiries; an online store adds product information, payments and delivery workflows.",
+      "Distinguish infrastructure expenses from maintenance work and new features when planning the annual budget."
+    ],
+    "sections": [
+      {
+        "heading": "Recurring infrastructure costs",
+        "paragraphs": [
+          "Domain registration, hosting, business email and third-party services have separate renewal rules and pricing. Agree who owns the accounts, pays renewals and receives notices. Hosting requirements can change as the website grows."
+        ]
+      },
+      {
+        "heading": "A sensible maintenance checklist",
+        "paragraphs": [
+          "For a service website, test enquiries, review service prices and contact information, and verify the mobile experience. For stores, also check order processing and product data."
+        ],
+        "bullets": [
+          "Keep recoverable copies of code and approved content.",
+          "Track renewal dates and service availability.",
+          "Test dependency updates before releasing them.",
+          "Store API keys outside the public source code."
+        ]
+      },
+      {
+        "heading": "Published Noryvio support prices",
+        "paragraphs": [
+          "Noryvio’s pricing page lists optional post-year-one monthly support at UAH 299 for a landing page, UAH 499 for a business website and UAH 999 for a store. These are indicative package figures; actual coverage and availability must be agreed. They are distinct from the twelve development instalments.",
+          "For a project billed in another currency, agree how the recurring costs will be calculated. Do not assume that paid third-party services or unlimited content changes are included."
+        ]
+      },
+      {
+        "heading": "Maintenance or new development?",
+        "paragraphs": [
+          "Updating a contact detail and repairing an agreed feature are different from redesigning the website, building a new section or integrating a new provider. Define included work, response expectations and separately quoted changes before choosing a support plan.",
+          "If you need to edit content independently, specify the editing workflow and handover requirements during development."
+        ]
+      }
+    ],
+    "takeaway": "A clear scope and account ownership matter more than the word maintenance on an invoice.",
+    "category": "Business & budget",
+    "publishedAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "readingMinutes": 4
+  }
+];
+export const localizedBlogPost = (slug,lang='uk') => (lang==='en'?englishBlogPosts:blogPosts).find(p=>p.slug===slug);
